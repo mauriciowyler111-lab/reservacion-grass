@@ -1,0 +1,153 @@
+/* RESET BÁSICO */
+#login {
+    animation: loginEntrada 0.8s ease-out;
+}
+
+/* Animación de entrada */
+@keyframes loginEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(-30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Efecto flotante continuo */
+#login.container {
+    animation: flotando 3s ease-in-out infinite;
+}
+
+@keyframes flotando {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* Inputs con animación al escribir */
+#login input {
+    transition: all 0.3s ease;
+}
+
+#login input:focus {
+    transform: scale(1.03);
+    border-color: #ff9800;
+    box-shadow: 0 0 10px rgba(255,152,0,0.5);
+}
+
+/* Botón animado */
+#login button {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efecto brillo al pasar el mouse */
+#login button::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.6),
+        transparent
+    );
+    transition: all 0.6s;
+}
+
+#login button:hover::after {
+    left: 100%;
+}
+
+/* Pequeño rebote al hacer clic */
+#login button:active {
+    transform: scale(0.95);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* CUERPO */
+body {
+    background: linear-gradient(135deg, #f5f7fa, #e0e0e0);
+    color: #333;
+    min-height: 100vh;
+}
+
+/* ENCABEZADO */
+header {
+    background: linear-gradient(90deg, #ff9800, #ffb74d);
+    color: rgb(7, 0, 0);
+    text-align: center;
+    padding: 30px 15px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+header p {
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+/* CONTENEDORES */
+.container {
+    width: 100%;
+    max-width: 420px;
+    background: rgb(244, 244, 244);
+    margin: 40px auto;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    animation: aparecer 0.6s ease-in-out;
+}
+
+/* ANIMACIÓN */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TÍTULOS */
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #ff9800;
+}
+
+/* FORMULARIOS */
+label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 5px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
